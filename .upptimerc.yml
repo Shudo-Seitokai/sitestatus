@@ -2,17 +2,17 @@ owner: Shudo-Seitokai
 repo: sitestatus
 
 sites:
-  - name: 生徒会Webサイト
+  - name: 生徒会公式サイト
     url: https://shudoseitokai.com
   - name: 文化祭パンフレットサイト
     url: https://festival.shudoseitokai.com  
 
 status-website:
   cname: status.shudoseitokai.com
-  name: 修道中学校・修道高等学校 生徒会Webサイト稼働状況
+  name: 修道中学校・修道高等学校 生徒会公式サイト稼働状況
   logoUrl: https://statsu.shudoseitokai.com/favicon.svg
   introTitle: "**Webサイト稼働状況**"
-  introMessage: 修道中学校・修道高等学校 生徒会Webサイト稼働状況を確認することができます。
+  introMessage: 修道中学校・修道高等学校 生徒会公式サイト稼働状況を確認することができます。
   footer: © 修道中学校・修道高等学校 生徒会
   themeUrl: https://status.shudoseitokai.com/global.css
   faviconSvg: https://status.shudoseitokai.com/favicon.svg
