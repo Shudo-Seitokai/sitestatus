@@ -2,9 +2,10 @@ owner: Shudo-Seitokai
 repo: sitestatus
 
 sites:
-  - name: 生徒会公式ホームページ
+  - name: 生徒会Webサイト
     url: https://shudoseitokai.com
-  
+  - name: 文化祭パンフレットサイト
+    url: https://festival.shudoseitokai.com  
 
 status-website:
   cname: status.shudoseitokai.com
