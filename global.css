@@ -678,3 +678,8 @@ form.f.r label:hover {
 .sp-hide {
   display: none !important;
 }
+
+/* ページ上部の見出しと導入文（「Webサイト稼働状況」）はヘッダーと重なるので出さない */
+header:not(.common-header) {
+  display: none;
+}
