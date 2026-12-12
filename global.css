@@ -258,3 +258,144 @@ footer a:hover {
     font-size: 16px;
   }
 }
+
+/*
+ * status.claude.com 風のレイアウト
+ * 中央そろえの見出し・全体の状態バナー・区切り線で並ぶ行リスト
+ */
+header {
+  text-align: center;
+}
+
+header h1 {
+  font-size: 32px;
+}
+
+header p.lead {
+  color: var(--mauve-11);
+  font-size: 16px;
+}
+
+/* 全体の状態バナー（assets/statuspage.js が差し込む） */
+.sp-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 0.5px solid var(--state-up);
+  background: var(--state-up-bg);
+  color: var(--state-up-text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sp-banner::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sp-banner[data-state="degraded"] {
+  border-color: var(--state-degraded);
+  background: var(--state-degraded-bg);
+  color: var(--state-degraded-text);
+}
+
+.sp-banner[data-state="down"] {
+  border-color: var(--state-down);
+  background: var(--state-down-bg);
+  color: var(--state-down-text);
+}
+
+.sp-banner small {
+  display: block;
+  margin-top: 2px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* サイトごとの行：1枚の枠の中に区切り線で並べ、右端に状態を出す */
+section.live-status {
+  border: var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card-background-color);
+  overflow: hidden;
+}
+
+section.live-status article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: var(--line);
+  border-radius: 0;
+  background-image: none !important;
+  background-color: transparent;
+}
+
+section.live-status article:last-child {
+  border-bottom: 0;
+}
+
+section.live-status article:hover {
+  background-color: var(--mauve-2);
+}
+
+section.live-status article h4 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 16px;
+}
+
+section.live-status article h4 a {
+  color: var(--mauve-12);
+  font-weight: 700;
+}
+
+section.live-status article::after {
+  order: 2;
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  content: "● 正常";
+  color: var(--state-up-text);
+}
+
+section.live-status article.down::after {
+  content: "● 停止";
+  color: var(--state-down-text);
+}
+
+section.live-status article.degraded::after {
+  content: "● 低下";
+  color: var(--state-degraded-text);
+}
+
+/* 稼働率・応答時間は行の下に小さく */
+section.live-status article > :not(h4) {
+  order: 3;
+  flex: 1 1 100%;
+  color: var(--mauve-11);
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .sp-banner {
+    font-size: 16px;
+    padding: 14px 16px;
+  }
+
+  section.live-status article {
+    padding: 14px 16px;
+  }
+}
