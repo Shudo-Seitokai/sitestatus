@@ -4,18 +4,30 @@ repo: sitestatus
 sites:
   - name: 生徒会公式サイト
     url: https://shudoseitokai.com
-  - name: 文化祭パンフレットサイト
-    url: https://festival.shudoseitokai.com  
+    # 公開停止・メンテナンス中は shudoseitokai.com が sorry.shudoseitokai.com へ302転送される。
+    # 転送を追わず、200以外（302を含む）は「停止」として記録する。
+    maxRedirects: 0
+    expectedStatusCodes:
+      - 200
 
 status-website:
   cname: status.shudoseitokai.com
-  name: 修道中学校・修道高等学校 生徒会公式サイト稼働状況
-  logoUrl: https://statsu.shudoseitokai.com/favicon.svg
+  name: 修道中学校・修道高等学校 生徒会Webサイト稼働状況
+  logoUrl: https://status.shudoseitokai.com/favicon.svg
   introTitle: "**Webサイト稼働状況**"
   introMessage: 修道中学校・修道高等学校 生徒会公式サイト稼働状況を確認することができます。
   footer: © 修道中学校・修道高等学校 生徒会
   themeUrl: https://status.shudoseitokai.com/global.css
   faviconSvg: https://status.shudoseitokai.com/favicon.svg
+  scripts:
+    - src: https://status.shudoseitokai.com/statuspage.js
+  navbar:
+    - title: 稼働状況
+      href: /
+    - title: 公式サイト
+      href: https://shudoseitokai.com
+    - title: GitHub
+      href: https://github.com/$OWNER/$REPO
 
 assignees:
   - YamaDai-phy
