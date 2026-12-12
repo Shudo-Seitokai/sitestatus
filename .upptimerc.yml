@@ -19,6 +19,13 @@ status-website:
   footer: © 修道中学校・修道高等学校 生徒会
   themeUrl: https://status.shudoseitokai.com/global.css
   faviconSvg: https://status.shudoseitokai.com/favicon.svg
+  navbar:
+    - title: 稼働状況
+      href: /
+    - title: 公式サイト
+      href: https://shudoseitokai.com
+    - title: GitHub
+      href: https://github.com/$OWNER/$REPO
 
 assignees:
   - YamaDai-phy
