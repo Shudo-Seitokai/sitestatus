@@ -610,3 +610,71 @@ html.sp-has-header nav:not(.common-header__nav) {
   flex: 1 1 auto;
   border-top: var(--line);
 }
+
+/* ---- スマホ表示の修正 ---- */
+
+/* 汎用の header 指定（中央そろえ）が公式風ヘッダーに効かないようにする */
+.common-header {
+  text-align: left;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.common-header__menu-button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.common-header__brand-text {
+  text-align: left;
+}
+
+.common-header__nav-link {
+  white-space: nowrap;
+}
+
+/* 見出し（Upptimeの導入文）はスマホで小さく */
+@media (max-width: 560px) {
+  header:not(.common-header) h1 {
+    font-size: 20px;
+  }
+
+  header:not(.common-header) p.lead {
+    font-size: 14px;
+  }
+}
+
+/* 「現在の状態」と期間の切り替え：横一列のピルにする */
+.f.changed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+form.f.r {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+}
+
+form.f.r label {
+  padding: 2px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--mauve-11);
+  font-size: 14px;
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+form.f.r label:hover {
+  background: var(--mauve-3);
+  color: var(--mauve-12);
+}
+
+/* Upptime標準の「すべてのシステムは…」の表示は、上のバナーと重なるので隠す */
+.sp-hide {
+  display: none !important;
+}

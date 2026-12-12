@@ -9,9 +9,9 @@
   var DAILY_URL = "https://raw.githubusercontent.com/Shudo-Seitokai/sitestatus/master/api/daily.json";
 
   var STATE_TEXT = {
-    up: ["すべてのシステムは正常に稼働しています", "公式サイトを通常どおりご覧いただけます。"],
-    degraded: ["一部のシステムでパフォーマンスが低下しています", "公式サイトが見づらい場合があります。"],
-    down: ["公式サイトで障害が発生しています", "公式サイトに接続できない状態です。復旧までお待ちください。"],
+    up: ["すべてのシステムは正常に稼働中", "公式サイトを通常どおりご覧いただけます。"],
+    degraded: ["一部のシステムで性能が低下中", "公式サイトが見づらい場合があります。"],
+    down: ["公式サイトで障害が発生中", "公式サイトに接続できない状態です。復旧までお待ちください。"],
   };
 
   /* ---------- 1. ヘッダー ---------- */
@@ -175,6 +175,32 @@
     });
   }
 
+
+  /* ---------- Upptime標準の状態表示を隠す ---------- */
+  var NATIVE = ["すべてのシステムは正常に稼働", "パフォーマンスの低下", "完全な停止", "部分的な停止"];
+
+  function hideNativeSummary() {
+    var scope = document.querySelector("main") || document.body;
+    var nodes = scope.querySelectorAll("article, section, div, p, h2, h3");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.closest(".sp-banner, .common-header, section.live-status") || el.classList.contains("sp-hide")) continue;
+      var text = (el.textContent || "").trim();
+      if (text.length > 40) continue;
+      var hit = NATIVE.some(function (t) {
+        return text.indexOf(t) !== -1;
+      });
+      if (!hit) continue;
+      var target = el;
+      for (var up = 0; up < 3; up++) {
+        var parent = target.parentElement;
+        if (!parent || parent === scope || (parent.textContent || "").trim().length > 40) break;
+        target = parent;
+      }
+      target.classList.add("sp-hide");
+    }
+  }
+
   /* ---------- 実行 ---------- */
   function render() {
     buildHeader();
@@ -183,6 +209,7 @@
     var articles = section.querySelectorAll("article");
     if (!articles.length) return;
     renderBanner(section, articles);
+    hideNativeSummary();
     loadDaily();
     renderBars(articles);
   }
