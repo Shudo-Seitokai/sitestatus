@@ -60,6 +60,22 @@
     });
   }
 
+
+  /* ---------- フッター（公式サイトと同じ © 表記） ---------- */
+  function buildFooter() {
+    if (document.querySelector(".common-footer") || !document.body) return;
+    var footer = document.createElement("footer");
+    footer.className = "common-footer";
+    footer.innerHTML =
+      '<div class="common-footer__inner">' +
+      '<small class="common-footer__copyright">&copy; 修道中学校・修道高等学校 生徒会</small>' +
+      '<nav class="common-footer__nav" aria-label="フッターナビゲーション">' +
+      '<a class="common-footer__nav-link" href="https://shudoseitokai.com/">公式サイト</a>' +
+      '<a class="common-footer__nav-link" href="https://shudoseitokai.com/site-policy/">サイト運営方針</a>' +
+      "</nav></div>";
+    document.body.appendChild(footer);
+  }
+
   /* ---------- 2. 全体の状態バナー ---------- */
   function overall(articles) {
     var state = "up";
@@ -204,6 +220,7 @@
   /* ---------- 実行 ---------- */
   function render() {
     buildHeader();
+    buildFooter();
     var section = document.querySelector("section.live-status");
     if (!section) return;
     var articles = section.querySelectorAll("article");
