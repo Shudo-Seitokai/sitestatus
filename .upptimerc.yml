@@ -4,7 +4,11 @@ repo: sitestatus
 sites:
   - name: 生徒会公式ホームページ
     url: https://shudoseitokai.com
-  
+    # 公開停止・メンテナンス中は shudoseitokai.com が sorry.shudoseitokai.com へ302転送される。
+    # 転送を追わず、200以外（302を含む）は「停止」として記録する。
+    maxRedirects: 0
+    expectedStatusCodes:
+      - 200
 
 status-website:
   cname: status.shudoseitokai.com
