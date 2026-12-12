@@ -4,17 +4,19 @@
     "url": "https://shudoseitokai.com",
     "icon": "https://icons.duckduckgo.com/ip3/shudoseitokai.com.ico",
     "slug": "生徒会公式ホームページ",
-    "status": "down",
-    "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
-    "uptimeYear": "100.00%",
-    "time": 133,
+    "status": "up",
+    "uptime": "99.98%",
+    "uptimeDay": "99.51%",
+    "uptimeWeek": "99.93%",
+    "uptimeMonth": "99.98%",
+    "uptimeYear": "99.98%",
+    "time": 132,
     "timeDay": 130,
     "timeWeek": 122,
-    "timeMonth": 133,
-    "timeYear": 133,
-    "dailyMinutesDown": {}
+    "timeMonth": 132,
+    "timeYear": 132,
+    "dailyMinutesDown": {
+      "2026-12-12": 7
+    }
   }
 ]
