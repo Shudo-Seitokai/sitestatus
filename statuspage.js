@@ -1,16 +1,66 @@
 /*
- * status.claude.com 風の「全体の状態バナー」を差し込む。
- * Upptime が描画した各サイトの行（section.live-status article）の状態から、
- * 全体の状態を決める。外部へのアクセスはしない。
- * Upptime のDOMが変わって行が見つからないときは、何もしない。
+ * status.shudoseitokai.com の見た目を足すスクリプト（Upptime の scripts で読み込む）
+ *   1. 公式サイトと同じ形のヘッダー（スマホではメニューボタン）
+ *   2. 全体の状態バナー
+ *   3. 各サイトの90日の稼働バー（api/daily.json）
+ * Upptime のDOMが変わって見つからないときは何もしない。
  */
 (function () {
-  var TEXT = {
+  var DAILY_URL = "https://raw.githubusercontent.com/Shudo-Seitokai/sitestatus/master/api/daily.json";
+
+  var STATE_TEXT = {
     up: ["すべてのシステムは正常に稼働しています", "公式サイトを通常どおりご覧いただけます。"],
     degraded: ["一部のシステムでパフォーマンスが低下しています", "公式サイトが見づらい場合があります。"],
     down: ["公式サイトで障害が発生しています", "公式サイトに接続できない状態です。復旧までお待ちください。"],
   };
 
+  /* ---------- 1. ヘッダー ---------- */
+  var OPEN_ICON = '<svg class="common-header__menu-icon common-header__menu-icon--open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>';
+  var CLOSE_ICON = '<svg class="common-header__menu-icon common-header__menu-icon--close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>';
+
+  function buildHeader() {
+    if (document.querySelector(".common-header") || !document.body) return;
+    var onTop = location.pathname === "/" || location.pathname === "";
+    var header = document.createElement("header");
+    header.className = "common-header";
+    header.innerHTML =
+      '<div class="common-header__inner">' +
+      '<a class="common-header__brand" href="/" aria-label="稼働状況 ホーム">' +
+      '<img class="common-header__logo" src="/favicon.svg" alt="" width="40" height="40">' +
+      '<span class="common-header__brand-text"><small class="common-header__school">修道中学校・<wbr>修道高等学校</small><strong class="common-header__name">生徒会 稼働状況</strong></span>' +
+      "</a>" +
+      '<button class="common-header__menu-button" type="button" aria-expanded="false" aria-controls="common-navigation">' +
+      OPEN_ICON + CLOSE_ICON + "メニュー</button>" +
+      '<div class="common-header__navigation" id="common-navigation">' +
+      '<nav class="common-header__nav" aria-label="メインナビゲーション">' +
+      '<a class="common-header__nav-link" href="/"' + (onTop ? ' aria-current="page"' : "") + ">稼働状況</a>" +
+      '<a class="common-header__nav-link" href="https://shudoseitokai.com">公式サイト</a>' +
+      '<a class="common-header__nav-link" href="https://github.com/Shudo-Seitokai/sitestatus">GitHub</a>' +
+      "</nav></div></div>";
+    document.body.insertBefore(header, document.body.firstChild);
+    document.documentElement.classList.add("sp-has-header");
+
+    var button = header.querySelector(".common-header__menu-button");
+    var navigation = header.querySelector(".common-header__navigation");
+    function close() {
+      button.setAttribute("aria-expanded", "false");
+      navigation.removeAttribute("data-open");
+    }
+    button.addEventListener("click", function () {
+      var open = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!open));
+      if (open) navigation.removeAttribute("data-open");
+      else navigation.setAttribute("data-open", "");
+    });
+    navigation.addEventListener("click", function (event) {
+      if (event.target.closest("a")) close();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") close();
+    });
+  }
+
+  /* ---------- 2. 全体の状態バナー ---------- */
   function overall(articles) {
     var state = "up";
     articles.forEach(function (a) {
@@ -20,30 +70,121 @@
     return state;
   }
 
-  function render() {
-    var section = document.querySelector("section.live-status");
-    if (!section) return;
-    var articles = section.querySelectorAll("article");
-    if (!articles.length) return;
+  function renderBanner(section, articles) {
     var state = overall(articles);
     var banner = document.querySelector(".sp-banner");
     if (!banner) {
       banner = document.createElement("div");
       banner.className = "sp-banner";
       banner.setAttribute("role", "status");
-      var title = document.createElement("span");
-      var sub = document.createElement("small");
-      title.appendChild(document.createTextNode(""));
-      title.appendChild(sub);
-      banner.appendChild(title);
+      var box = document.createElement("span");
+      box.appendChild(document.createTextNode(""));
+      box.appendChild(document.createElement("small"));
+      banner.appendChild(box);
       var anchor = section.previousElementSibling || section;
       anchor.parentNode.insertBefore(banner, anchor);
     }
     if (banner.dataset.state === state) return;
     banner.dataset.state = state;
     var span = banner.firstChild;
-    span.firstChild.nodeValue = TEXT[state][0];
-    span.lastChild.textContent = TEXT[state][1];
+    span.firstChild.nodeValue = STATE_TEXT[state][0];
+    span.lastChild.textContent = STATE_TEXT[state][1];
+  }
+
+  /* ---------- 3. 90日バー ---------- */
+  var daily = null;
+  var dailyRequested = false;
+
+  function loadDaily() {
+    if (dailyRequested) return;
+    dailyRequested = true;
+    fetch(DAILY_URL, { cache: "no-cache" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (data) {
+        daily = data;
+        schedule();
+      })
+      .catch(function () {});
+  }
+
+  function dayState(down) {
+    if (down === null) return "none";
+    if (down === 0) return "up";
+    return down < 60 ? "partial" : "major";
+  }
+
+  function dayTitle(day) {
+    var m = day.d.slice(5).split("-");
+    var label = Number(m[0]) + "月" + Number(m[1]) + "日 ";
+    if (day.down === null) return label + "データなし";
+    if (day.down === 0) return label + "停止なし";
+    return label + "停止 " + day.down + "分";
+  }
+
+  function renderBars(articles) {
+    if (!daily || !daily.sites) return;
+    articles.forEach(function (article) {
+      if (article.querySelector(".sp-bars")) return;
+      var heading = article.querySelector("h4");
+      if (!heading) return;
+      var text = heading.textContent || "";
+      var name = Object.keys(daily.sites).filter(function (n) {
+        return text.indexOf(n) !== -1;
+      })[0];
+      if (!name) return;
+      var days = daily.sites[name];
+      var counted = days.filter(function (d) {
+        return d.down !== null;
+      });
+      var total = counted.reduce(function (sum, d) {
+        return sum + d.down;
+      }, 0);
+      var uptime = counted.length ? Math.max(0, 100 - (total / (counted.length * 1440)) * 100) : null;
+
+      var wrap = document.createElement("div");
+      wrap.className = "sp-bars";
+      var track = document.createElement("div");
+      track.className = "sp-bars__track";
+      days.forEach(function (day) {
+        var bar = document.createElement("div");
+        bar.className = "sp-bars__day";
+        bar.dataset.state = dayState(day.down);
+        bar.title = dayTitle(day);
+        track.appendChild(bar);
+      });
+      var legend = document.createElement("div");
+      legend.className = "sp-bars__legend";
+      var left = document.createElement("span");
+      left.textContent = days.length + "日前";
+      var rule = document.createElement("span");
+      rule.className = "sp-bars__rule";
+      var mid = document.createElement("span");
+      mid.textContent = uptime === null ? "データなし" : "稼働率 " + uptime.toFixed(2) + "%";
+      var rule2 = document.createElement("span");
+      rule2.className = "sp-bars__rule";
+      var right = document.createElement("span");
+      right.textContent = "今日";
+      [left, rule, mid, rule2, right].forEach(function (el) {
+        legend.appendChild(el);
+      });
+      wrap.appendChild(track);
+      wrap.appendChild(legend);
+      article.appendChild(wrap);
+    });
+  }
+
+  /* ---------- 実行 ---------- */
+  function render() {
+    buildHeader();
+    var section = document.querySelector("section.live-status");
+    if (!section) return;
+    var articles = section.querySelectorAll("article");
+    if (!articles.length) return;
+    renderBanner(section, articles);
+    loadDaily();
+    renderBars(articles);
   }
 
   var timer = null;

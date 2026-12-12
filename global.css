@@ -130,23 +130,23 @@ time,
 }
 
 /* ナビ：公式サイトのヘッダーと同じ、薄い区切り線だけのフラットな見た目 */
-nav {
+nav:not(.common-header__nav) {
   background: var(--nav-background-color);
   border-bottom: var(--line);
   box-shadow: none;
   font-size: 14px;
 }
 
-nav a {
+nav:not(.common-header__nav) a {
   color: var(--mauve-11);
   font-weight: 700;
   text-decoration: none;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-nav a:hover,
-nav a[aria-current],
-nav a.selected {
+nav:not(.common-header__nav) a:hover,
+nav:not(.common-header__nav) a[aria-current],
+nav:not(.common-header__nav) a.selected {
   color: var(--ruby-12);
 }
 
@@ -398,4 +398,215 @@ section.live-status article > :not(h4) {
   section.live-status article {
     padding: 14px 16px;
   }
+}
+
+/*
+ * ヘッダー：公式サイト（common-header）と同じ形
+ * assets/statuspage.js が差し込む。差し込めたときだけ、Upptime標準のナビを隠す。
+ */
+html.sp-has-header nav:not(.common-header__nav) {
+  display: none;
+}
+
+.common-header {
+  position: relative;
+  z-index: 20;
+  background: var(--mauve-1);
+  border-bottom: var(--line);
+}
+
+.common-header__inner {
+  width: min(1080px, 100% - 48px);
+  min-height: 72px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.common-header__brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mauve-12);
+  text-decoration: none;
+}
+
+.common-header__brand:hover {
+  color: var(--mauve-12);
+}
+
+.common-header__logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+
+.common-header__brand-text {
+  display: grid;
+  line-height: 1.4;
+}
+
+.common-header__school {
+  color: var(--mauve-11);
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+.common-header__name {
+  font-size: 16px;
+}
+
+.common-header__nav {
+  display: flex;
+  gap: 4px;
+  margin-right: -12px;
+}
+
+.common-header__nav-link {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--mauve-11);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.common-header__nav-link:hover,
+.common-header__nav-link[aria-current="page"] {
+  color: var(--mauve-12);
+  background: var(--mauve-3);
+}
+
+.common-header__menu-button {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-right: -12px;
+  padding: 0 12px;
+  color: var(--mauve-12);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.common-header__menu-button:hover {
+  color: var(--mauve-12);
+  background: var(--mauve-3);
+  border-color: transparent;
+}
+
+.common-header__menu-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+}
+
+.common-header__menu-icon--close,
+.common-header__menu-button[aria-expanded="true"] .common-header__menu-icon--open {
+  display: none;
+}
+
+.common-header__menu-button[aria-expanded="true"] .common-header__menu-icon--close {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .common-header__inner {
+    width: min(1080px, 100% - 32px);
+  }
+
+  .common-header__menu-button {
+    display: inline-flex;
+  }
+
+  .common-header__navigation {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    background: var(--mauve-1);
+    border-bottom: var(--line);
+  }
+
+  .common-header__navigation[data-open] {
+    display: block;
+  }
+
+  .common-header__nav {
+    width: min(1080px, 100% - 32px);
+    align-content: start;
+    margin: 0 auto;
+    padding: 8px 0 16px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .common-header__nav-link {
+    min-height: 44px;
+    margin-inline: -12px;
+    font-size: 16px;
+  }
+}
+
+/* 90日の稼働バー（assets/statuspage.js が api/daily.json から描く） */
+.sp-bars {
+  order: 3;
+  flex: 1 1 100%;
+}
+
+.sp-bars__track {
+  display: flex;
+  gap: 2px;
+  height: 32px;
+}
+
+.sp-bars__day {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 2px;
+  background: var(--state-up);
+}
+
+.sp-bars__day:hover {
+  opacity: 0.7;
+}
+
+.sp-bars__day[data-state="partial"] {
+  background: var(--state-degraded);
+}
+
+.sp-bars__day[data-state="major"] {
+  background: var(--state-down);
+}
+
+.sp-bars__day[data-state="none"] {
+  background: var(--mauve-4, #eae7ec);
+}
+
+.sp-bars__legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  color: var(--mauve-11);
+  font-size: 14px;
+}
+
+.sp-bars__rule {
+  flex: 1 1 auto;
+  border-top: var(--line);
 }
