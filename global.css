@@ -683,3 +683,60 @@ form.f.r label:hover {
 header:not(.common-header) {
   display: none;
 }
+
+/* フッター：公式サイトの common-footer と同じ形（assets/statuspage.js が差し込む） */
+.common-footer {
+  margin-top: 96px;
+  color: var(--mauve-11);
+  background: var(--mauve-2);
+  border-top: var(--line);
+  font-size: 14px;
+}
+
+.common-footer__inner {
+  width: min(1080px, 100% - 48px);
+  margin-inline: auto;
+  padding: 40px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 48px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.common-footer__copyright {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.common-footer__nav {
+  display: grid;
+  gap: 4px;
+}
+
+.common-footer__nav-link {
+  color: var(--mauve-11);
+  text-decoration: none;
+}
+
+.common-footer__nav-link:hover {
+  color: var(--mauve-12);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .common-footer__inner {
+    width: min(1080px, 100% - 32px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .common-footer__copyright {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .common-footer {
+    margin-top: 64px;
+  }
+}
