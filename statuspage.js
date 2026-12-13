@@ -251,10 +251,24 @@
     }
   }
 
+  /* ---------- 予定メンテナンスの枠に印を付ける（余白調整用） ---------- */
+  function markMaintenance() {
+    var heads = document.querySelectorAll("h2");
+    for (var i = 0; i < heads.length; i++) {
+      if ((heads[i].textContent || "").indexOf("メンテナンス") === -1) continue;
+      var el = heads[i].nextElementSibling;
+      while (el && el.tagName === "ARTICLE") {
+        el.classList.add("sp-maint");
+        el = el.nextElementSibling;
+      }
+    }
+  }
+
   /* ---------- 実行 ---------- */
   function render() {
     buildHeader();
     buildFooter();
+    markMaintenance();
     var section = document.querySelector("section.live-status");
     if (!section) return;
     var articles = section.querySelectorAll("article");
