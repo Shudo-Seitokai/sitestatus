@@ -77,8 +77,8 @@ i18n:
   errorHome: "ホームページに移動"
   pastScheduledMaintenance: 過去の予定メンテナンス
   scheduledMaintenance: 予定メンテナンス
-  scheduledMaintenanceSummaryStarted: $DATA $DURATION分間
-  scheduledMaintenanceSummaryStarts: $DATA $DURATION分
+  scheduledMaintenanceSummaryStarted: $DATE から $DURATION 分間
+  scheduledMaintenanceSummaryStarts: $DATE から $DURATION 分間
   startedAt: 開始日
   startsAt: に始まる
   duration: 期限

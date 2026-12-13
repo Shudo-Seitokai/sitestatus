@@ -740,3 +740,32 @@ header:not(.common-header) {
     margin-top: 64px;
   }
 }
+
+/* 予定メンテナンスの枠：余白をそろえ、タイトル・期間・リンクを詰める */
+article.sp-maint {
+  padding: 16px;
+  margin-bottom: 8px;
+}
+
+article.sp-maint div,
+article.sp-maint h4 {
+  margin: 0;
+  padding: 0;
+}
+
+article.sp-maint h4 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+article.sp-maint div + div {
+  margin-top: 4px;
+  color: var(--mauve-11);
+  font-size: 14px;
+}
+
+article.sp-maint a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+}
