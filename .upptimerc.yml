@@ -35,6 +35,7 @@ assignees:
   - YamaDai-phy
 
 i18n:
+  locale: ja-JP
   activeIncidents: "有効なインシデント"
   incidentReport: "インシデントレポート #$NUMBER→"
   activeIncidentSummary: "$DATE にオープン 投稿数 $POSTS"
