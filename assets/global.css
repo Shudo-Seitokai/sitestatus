@@ -281,7 +281,7 @@ header p.lead {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 24px;
+  margin: 24px 0;
   padding: 16px 20px;
   border-radius: var(--radius-md);
   border: 0.5px solid var(--state-up);
@@ -422,7 +422,6 @@ html.sp-has-header nav:not(.common-header__nav) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
 }
 
 .common-header__brand {
@@ -702,6 +701,7 @@ header:not(.common-header) {
   gap: 24px 48px;
   overflow-wrap: normal;
   word-break: keep-all;
+  text-align: center;
 }
 
 .common-footer__copyright {

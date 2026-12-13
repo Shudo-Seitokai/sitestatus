@@ -9,10 +9,12 @@ sites:
     maxRedirects: 0
     expectedStatusCodes:
       - 200
+  - name: 文化祭パンフレットサイト
+    url: https://festival.shudoseitokai.com/
 
 status-website:
   cname: status.shudoseitokai.com
-  name: 修道中学校・修道高等学校 生徒会Webサイト稼働状況
+  name: Webサイト稼働状況｜修道中学校・修道高等学校 生徒会
   logoUrl: https://status.shudoseitokai.com/favicon.svg
   introTitle: "**Webサイト稼働状況**"
   introMessage: 修道中学校・修道高等学校 生徒会公式サイト稼働状況を確認することができます。
