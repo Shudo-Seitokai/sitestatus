@@ -2,7 +2,7 @@
  * status.shudoseitokai.com の見た目を足すスクリプト（Upptime の scripts で読み込む）
  *   1. 公式サイトと同じ形のヘッダー（スマホではメニューボタン）
  *   2. 全体の状態バナー
- *   3. 各サイトの90日の稼働バー（api/daily.json）
+ *   3. 各サイトの90日の稼働バー（data/daily.json）
  * Upptime のDOMが変わって見つからないときは何もしない。
  */
 /*
@@ -40,7 +40,7 @@
 })();
 
 (function () {
-  var DAILY_URL = "https://raw.githubusercontent.com/Shudo-Seitokai/sitestatus/master/api/daily.json";
+  var DAILY_URL = "https://raw.githubusercontent.com/Shudo-Seitokai/sitestatus/master/data/daily.json";
 
   var STATE_TEXT = {
     up: ["すべてのシステムは正常に稼働中", "通常どおりご覧いただけます。"],

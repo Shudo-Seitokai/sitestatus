@@ -1,10 +1,12 @@
 // Upptime が残すコミット（🟥 ○○ is down / 🟩 ○○ is up）から、日ごとの停止時間（分）を集計して
-// api/daily.json に書き出す。status.shudoseitokai.com の90日バーが読む。
+// data/daily.json に書き出す。status.shudoseitokai.com の90日バーが読む。
 // 使い方: node scripts/build-daily.mjs  （git の全履歴が必要）
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const DAYS = 90;
+// サイト名を変えたとき、古い名前の履歴を新しい名前に引き継ぐ（古い名前: 新しい名前）
+const ALIASES = { "生徒会公式ホームページ": "生徒会公式サイト" };
 const JST_MS = 9 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -15,8 +17,8 @@ for (const line of log.split("\n")) {
   const subject = rest.join("\t");
   const down = subject.match(/^🟥 (.+?) is down/);
   const up = subject.match(/^🟩 (.+?) is (?:back )?up/);
-  if (down) events.push({ site: down[1], at: Date.parse(iso), type: "down" });
-  else if (up) events.push({ site: up[1], at: Date.parse(iso), type: "up" });
+  if (down) events.push({ site: ALIASES[down[1]] ?? down[1], at: Date.parse(iso), type: "down" });
+  else if (up) events.push({ site: ALIASES[up[1]] ?? up[1], at: Date.parse(iso), type: "up" });
 }
 
 const names = [...readFileSync(".upptimerc.yml", "utf8").matchAll(/^\s*-\s*name:\s*(.+?)\s*$/gm)].map((m) => m[1]);
@@ -56,6 +58,6 @@ for (const name of names) {
   sites[name] = days;
 }
 
-mkdirSync("api", { recursive: true });
-writeFileSync("api/daily.json", JSON.stringify({ days: DAYS, sites }, null, 1) + "\n");
-console.log(`api/daily.json: ${Object.keys(sites).length} site(s)`);
+mkdirSync("data", { recursive: true });
+writeFileSync("data/daily.json", JSON.stringify({ days: DAYS, sites }, null, 1) + "\n");
+console.log(`data/daily.json: ${Object.keys(sites).length} site(s)`);
