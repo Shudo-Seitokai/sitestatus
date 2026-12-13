@@ -758,14 +758,17 @@ article.sp-maint h4 {
   line-height: 1.5;
 }
 
-article.sp-maint div + div {
+article.sp-maint h4 + div {
   margin-top: 4px;
   color: var(--mauve-11);
   font-size: 14px;
 }
 
+article.sp-maint .r {
+  margin-top: 8px;
+}
+
 article.sp-maint a {
   display: inline-block;
-  margin-top: 8px;
   font-size: 14px;
 }
