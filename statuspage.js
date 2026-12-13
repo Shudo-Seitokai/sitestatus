@@ -5,6 +5,40 @@
  *   3. 各サイトの90日の稼働バー（api/daily.json）
  * Upptime のDOMが変わって見つからないときは何もしない。
  */
+/*
+ * 古い Service Worker とキャッシュを外す。
+ * Upptime のページはブラウザに古い画面やデータを残すことがあり、
+ * 「エラーが発生しました」のまま直らない原因になる。ページを開くたびに外しておく。
+ * ステータスページはオフラインで使う必要がないので、外しても困らない。
+ */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  function cleanup() {
+    try {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then(function (registrations) {
+          registrations.forEach(function (registration) {
+            registration.unregister();
+          });
+        })
+        .catch(function () {});
+      if (window.caches && caches.keys) {
+        caches
+          .keys()
+          .then(function (keys) {
+            keys.forEach(function (key) {
+              caches.delete(key);
+            });
+          })
+          .catch(function () {});
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "complete") setTimeout(cleanup, 1000);
+  else window.addEventListener("load", function () { setTimeout(cleanup, 1000); });
+})();
+
 (function () {
   var DAILY_URL = "https://raw.githubusercontent.com/Shudo-Seitokai/sitestatus/master/api/daily.json";
 
